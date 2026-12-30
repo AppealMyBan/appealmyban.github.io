@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dating App Ban Statistics: Which Apps Ban Most and Whether Appeals Work</title>
+<meta name="description" content="Hinge has the most ban reviews of 12 dating apps: 13.5 in every 100. Open data on which apps ban people, what they tell them, and how many bans were reversed on appeal.">
+<link rel="canonical" href="https://appealmyban.github.io/">
+<link rel="icon" href="logo.png" type="image/png">
+<meta property="og:title" content="Dating app ban statistics: which apps ban most, and whether appeals work">
+<meta property="og:description" content="Open data from 196,018 app reviews and the apps' own filings, by AppealMyBan.">
+<meta property="og:image" content="https://appealmyban.github.io/chart.jpg">
+<meta property="og:url" content="https://appealmyban.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16301F;--text:#33493B;--soft:#5C6F62;--bg:#F0EDDE;--card:#FFFEF9;--line:#E7E3D2;--green:#24513A;--track:#E9E6D6;--lime:#D9F76C}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;color:var(--ink);margin:0;letter-spacing:-.3px;text-wrap:balance}
+h1{font-size:clamp(34px,5.6vw,58px);line-height:1.08;letter-spacing:-1px}
+h2{font-size:clamp(25px,3.4vw,34px);line-height:1.18}
+h3{font-size:21px;line-height:1.3}
+p{margin:0}
+a{color:var(--green);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{padding:20px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-weight:700;font-size:19px}
+.brand img{width:40px;height:40px;border-radius:50%;display:block}
+.btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:999px;line-height:1.2;transition:transform .15s ease,background .15s ease}
+.btn:hover{background:var(--ink);transform:translateY(-1px)}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn.lime:hover{background:#E6FF86}
+.hero{padding:44px 0 40px}
+.hero p.lead{font-size:clamp(18px,2.2vw,21px);line-height:1.55;max-width:760px;margin-top:20px}
+.hero p.small{margin-top:16px;color:var(--soft);font-size:16px;max-width:760px}
+strong{color:var(--ink);font-weight:700}
+section{margin-bottom:52px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 24px;margin-bottom:22px}
+.head p{margin-top:8px;max-width:600px}
+.seg{display:inline-flex;background:var(--track);border-radius:999px;padding:4px}
+.seg button{font:600 15px/1 Figtree,sans-serif;color:var(--text);background:none;border:0;border-radius:999px;padding:11px 16px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(22,48,31,.18)}
+.bars{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.bars li{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:14px;position:relative}
+.bars .n{color:var(--ink);font-weight:600;font-size:16px}
+.bars .t{display:flex;align-items:center;gap:10px;min-height:26px}
+.bars .b{height:22px;background:var(--green);border-radius:0 4px 4px 0;transition:width .45s cubic-bezier(.2,.7,.2,1);min-width:2px}
+.bars .v{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars li.all .b{background:#7BA98C}
+.bars li:hover .b{background:var(--ink)}
+.tip{position:absolute;left:164px;bottom:calc(100% + 2px);background:var(--ink);color:#fff;font-size:15px;line-height:1.4;padding:9px 13px;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .12s;z-index:5;max-width:min(420px,70vw)}
+.bars li:hover .tip,.bars li:focus-within .tip{opacity:1}
+.note{margin-top:20px;color:var(--soft);font-size:15.5px;max-width:760px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px}
+.tile b{display:block;font:400 42px/1 "Young Serif",Georgia,serif;color:var(--green);margin-bottom:10px}
+.tile b small{font:600 16px/1 Figtree,sans-serif;color:var(--soft);margin-left:6px}
+.pick{display:grid;grid-template-columns:minmax(230px,290px) 1fr;gap:30px;align-items:start}
+.pick label{display:block;font-weight:700;color:var(--ink);margin-bottom:9px}
+select{width:100%;font:600 17px/1.2 Figtree,sans-serif;color:var(--ink);background:#fff;border:1.5px solid #CFCAB5;border-radius:14px;padding:14px 42px 14px 16px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%2316301F' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+.out h3{margin-bottom:12px}
+.out ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.out li{padding-left:22px;position:relative}
+.out li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--green)}
+.out .btn{margin-top:20px}
+details{margin-top:22px}
+summary{cursor:pointer;font-weight:600;color:var(--green);display:inline-block}
+.scroll{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:16px;min-width:520px}
+th,td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+thead th{color:var(--soft);font-weight:600;font-size:15px;vertical-align:bottom}
+tbody th{text-align:left;color:var(--ink);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+.idx td:first-child{width:52px;color:var(--soft)}
+.idx thead th:nth-child(2){text-align:left}
+td.l,th.l{text-align:left}
+.qa{display:grid;gap:26px}
+.qa p{margin-top:8px;max-width:760px}
+.get{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.get a{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-decoration:none;color:var(--text);font-size:16px;line-height:1.45;transition:transform .15s ease}
+.get a:hover{transform:translateY(-2px)}
+.get a b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+.cite{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;overflow-wrap:anywhere}
+.cta{background:var(--green);color:#E9F3EC;border-radius:26px;padding:40px 36px;display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center}
+.cta h2{color:#fff}
+.cta p{margin-top:12px;max-width:600px;font-size:18px}
+footer{padding:6px 0 48px;color:var(--soft);font-size:16px}
+@media(max-width:860px){.tiles,.get{grid-template-columns:repeat(2,1fr)}.pick{grid-template-columns:1fr;gap:22px}.cta{grid-template-columns:1fr;padding:32px 24px}}
+@media(max-width:560px){body{font-size:17px}.card{padding:22px 18px}.bars li{grid-template-columns:1fr;gap:3px}.tip{left:0}.seg{width:100%}.seg button{flex:1;padding:11px 6px}.hero{padding:26px 0 30px}.tiles{gap:10px}.tile{padding:18px 15px}.tile b{font-size:34px}header .btn{padding:11px 16px;font-size:15px}.get{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://appealmyban.com/#org","name":"AppealMyBan","url":"https://appealmyban.com/","description":"A paid service that prepares and files appeals for people banned from dating apps."},
+{"@type":"Dataset","name":"The Dating App Ban Report","description":"How often people say a dating app banned them, counted in 196,018 Google Play reviews of 12 dating apps.","url":"https://appealmyban.com/dating-app-ban-report/","identifier":"https://doi.org/10.6084/m9.figshare.35524462","license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@id":"https://appealmyban.com/#org"},"distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://raw.githubusercontent.com/AppealMyBan/dating-app-ban-data/main/ban-report/dating_app_ban_report_by_app.csv"}]},
+{"@type":"Dataset","name":"The Fair Ban Index","description":"24 dating apps scored out of 100 on what they do after they ban a member.","url":"https://appealmyban.com/fair-ban-index/","identifier":"https://doi.org/10.6084/m9.figshare.35524474","license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@id":"https://appealmyban.com/#org"},"distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"https://raw.githubusercontent.com/AppealMyBan/dating-app-ban-data/main/fair-ban-index/fair_ban_index.csv"}]}
+]}
+</script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="https://appealmyban.com/"><img src="logo.png" alt="" width="40" height="40">AppealMyBan</a>
+<a class="btn" href="https://appealmyban.com/check/">Check your ban</a>
+</div></header>
+<main class="wrap">
+<div class="hero">
+<h1>Which dating app bans the most people?</h1>
+<p class="lead"><strong>Hinge</strong>, going by what people write about their own accounts. In every 100 Google Play reviews of Hinge, 13.5 come from someone saying the app banned them. Across 12 dating apps it is 5.7.</p>
+<p class="small">Counted in 196,018 reviews from 1 January 2025 to 21 December. Free to reuse with credit to AppealMyBan.</p>
+</div>
+
+<section class="card" aria-labelledby="h-bars">
+<div class="head"><div><h2 id="h-bars">Ban reviews in every 100 reviews</h2><p>Reviews in which the writer says the app banned, blocked or removed their own account.</p></div>
+<div class="seg" role="group" aria-label="Which period"><button type="button" data-y="both" aria-pressed="true">Both years</button><button type="button" data-y="y25" aria-pressed="false">2025</button><button type="button" data-y="y26" aria-pressed="false">2026</button></div></div>
+<ul class="bars" id="bars"></ul>
+<p class="note">People choose to write a review, and unhappy people write more of them. Use these figures to compare apps, since they do not count how many members an app bans.</p>
+<details><summary>Show the numbers as a table</summary><div class="scroll"><table><thead><tr><th>App</th><th>Both years</th><th>2025</th><th>2026</th><th>Reviews searched</th></tr></thead><tbody><tr><th scope="row">Hinge</th><td>13.5</td><td>15.6</td><td>11.4</td><td>21,605</td></tr><tr><th scope="row">Badoo</th><td>6.3</td><td>6.2</td><td>6.4</td><td>10,939</td></tr><tr><th scope="row">Match.com</th><td>6.2</td><td>4.2</td><td>8.8</td><td>5,927</td></tr><tr><th scope="row">Tinder</th><td>6.1</td><td>6.6</td><td>5.5</td><td>56,941</td></tr><tr><th scope="row">OkCupid</th><td>5.8</td><td>5.1</td><td>6.6</td><td>8,896</td></tr><tr><th scope="row">Bumble</th><td>4.3</td><td>4.3</td><td>4.3</td><td>28,723</td></tr><tr><th scope="row">Grindr</th><td>3.6</td><td>3.6</td><td>3.6</td><td>38,749</td></tr><tr><th scope="row">Plenty of Fish</th><td>3.0</td><td>2.8</td><td>3.3</td><td>11,310</td></tr><tr><th scope="row">Zoosk</th><td>1.9</td><td>1.0</td><td>4.2</td><td>1,228</td></tr><tr><th scope="row">happn</th><td>1.6</td><td>1.5</td><td>1.7</td><td>7,517</td></tr><tr><th scope="row">Coffee Meets Bagel</th><td>1.4</td><td>1.8</td><td>1.0</td><td>1,456</td></tr><tr><th scope="row">eharmony</th><td>1.2</td><td>1.2</td><td>1.2</td><td>2,727</td></tr><tr><th scope="row">All 12 apps</th><td>5.7</td><td>5.8</td><td>5.6</td><td>196,018</td></tr></tbody></table></div></details>
+</section>
+
+<section class="card" aria-labelledby="h-pick">
+<div class="pick"><div><h2 id="h-pick" style="margin-bottom:18px">What about your app?</h2><label for="app">Which app banned you?</label><select id="app"></select></div><div class="out" id="out" aria-live="polite"></div></div>
+</section>
+
+<section aria-labelledby="h-told">
+<h2 id="h-told" style="margin-bottom:18px">What people say happened after the ban</h2>
+<div class="tiles">
+<div class="tile"><b>56<small>in 100</small></b>were given no reason at all, of the 1,471 reviewers who say what the app told them.</div>
+<div class="tile"><b>31<small>in 100</small></b>were turned down when they asked the app, of the 1,207 who asked.</div>
+<div class="tile"><b>46<small>in 100</small></b>of those same 1,207 got no real answer when they asked.</div>
+<div class="tile"><b>9<small>in 100</small></b>of all ban reviews say the ban came soon after the person had paid.</div>
+</div>
+</section>
+
+<section class="card" aria-labelledby="h-rev">
+<div class="head"><div><h2 id="h-rev">Do dating app ban appeals work?</h2><p>Yes, bans do get overturned. This is how many account bans each app says it reversed on appeal, in its own filing for 2025.</p></div></div>
+<ul class="bars" id="rev"></ul>
+<p class="note">Each app counts in its own way and for its own area, so read each row by itself. Grindr's figure is worldwide, from February to December 2025. The others come from the apps' European Union filings for 2025.</p>
+<details><summary>Show the numbers as a table</summary><div class="scroll"><table><thead><tr><th>App</th><th>Bans reversed</th><th>Typical time to decide</th><th>What it covers</th></tr></thead><tbody><tr><th scope="row">Grindr</th><td>91,795</td><td>11.7 days</td><td>February to December 2025, worldwide</td></tr><tr><th scope="row">Hinge</th><td>31,251</td><td>19 hours</td><td>2025, EU filing</td></tr><tr><th scope="row">Tinder</th><td>12,058</td><td>19 hours</td><td>2025, EU filing</td></tr><tr><th scope="row">happn</th><td>6,619</td><td>28.5 hours</td><td>2025, EU filing</td></tr><tr><th scope="row">Badoo</th><td>5,884</td><td>3.9 hours</td><td>2025, EU filing</td></tr><tr><th scope="row">Bumble</th><td>2,419</td><td>4.1 hours</td><td>2025, EU filing</td></tr><tr><th scope="row">OkCupid</th><td>1,488</td><td>27 hours</td><td>2025, EU filing</td></tr><tr><th scope="row">Plenty of Fish</th><td>119</td><td>5 hours</td><td>2025, EU filing</td></tr></tbody></table></div></details>
+</section>
+
+<section class="card" aria-labelledby="h-idx">
+<div class="head"><div><h2 id="h-idx">Which apps treat banned people most fairly?</h2><p>The Fair Ban Index scores 24 dating apps out of 100 on what they do after a ban: whether they say why, hear the person, put mistakes right, and give unused money back. Silence scores zero.</p></div></div>
+<ul class="bars" id="idx"></ul>
+<details><summary>Show the four parts of each score</summary><div class="scroll"><table class="idx"><thead><tr><th>Rank</th><th>App</th><th>Score of 100</th><th>Told why, of 25</th><th>Heard, of 25</th><th>Put right, of 30</th><th>Money, of 20</th></tr></thead><tbody><tr><td>1</td><th scope="row"><a href="https://appealmyban.com/hinge/">Hinge</a></th><td>72.6</td><td>8.6</td><td>25.0</td><td>29.0</td><td>10.0</td></tr><tr><td>2</td><th scope="row"><a href="https://appealmyban.com/bumble/">Bumble</a></th><td>64.4</td><td>11.4</td><td>25.0</td><td>28.0</td><td>0.0</td></tr><tr><td>3</td><th scope="row"><a href="https://appealmyban.com/badoo/">Badoo</a></th><td>61.4</td><td>12.4</td><td>25.0</td><td>24.0</td><td>0.0</td></tr><tr><td>4</td><th scope="row"><a href="https://appealmyban.com/tinder/">Tinder</a></th><td>54.5</td><td>10.5</td><td>15.0</td><td>29.0</td><td>0.0</td></tr><tr><td>5</td><th scope="row"><a href="https://appealmyban.com/okcupid/">OkCupid</a></th><td>53.1</td><td>1.1</td><td>25.0</td><td>27.0</td><td>0.0</td></tr><tr><td>6</td><th scope="row"><a href="https://appealmyban.com/pof/">Plenty of Fish</a></th><td>50.1</td><td>5.1</td><td>25.0</td><td>20.0</td><td>0.0</td></tr><tr><td>7</td><th scope="row"><a href="https://appealmyban.com/blk/">BLK</a></th><td>49.0</td><td>5.0</td><td>25.0</td><td>19.0</td><td>0.0</td></tr><tr><td>8</td><th scope="row"><a href="https://appealmyban.com/grindr/">Grindr</a></th><td>48.0</td><td>5.0</td><td>20.0</td><td>13.0</td><td>10.0</td></tr><tr><td>9</td><th scope="row"><a href="https://appealmyban.com/the-league/">The League</a></th><td>45.1</td><td>5.1</td><td>25.0</td><td>15.0</td><td>0.0</td></tr><tr><td>10</td><th scope="row"><a href="https://appealmyban.com/hily/">Hily</a></th><td>44.0</td><td>5.0</td><td>20.0</td><td>19.0</td><td>0.0</td></tr><tr><td>11</td><th scope="row"><a href="https://appealmyban.com/happn/">happn</a></th><td>42.0</td><td>5.0</td><td>20.0</td><td>17.0</td><td>0.0</td></tr><tr><td>12</td><th scope="row"><a href="https://appealmyban.com/feeld/">Feeld</a></th><td>40.5</td><td>10.0</td><td>18.0</td><td>2.5</td><td>10.0</td></tr><tr><td>13</td><th scope="row"><a href="https://appealmyban.com/zoosk/">Zoosk</a></th><td>28.5</td><td>5.5</td><td>13.0</td><td>0.0</td><td>10.0</td></tr><tr><td>14</td><th scope="row"><a href="https://appealmyban.com/coffee-meets-bagel/">Coffee Meets Bagel</a></th><td>26.1</td><td>11.4</td><td>14.8</td><td>0.0</td><td>0.0</td></tr><tr><td>15</td><th scope="row"><a href="https://appealmyban.com/breeze/">Breeze</a></th><td>24.7</td><td>10.5</td><td>13.7</td><td>0.5</td><td>0.0</td></tr><tr><td>16</td><th scope="row"><a href="https://appealmyban.com/eharmony/">eharmony</a></th><td>23.5</td><td>0.0</td><td>13.0</td><td>0.5</td><td>10.0</td></tr><tr><td>17</td><th scope="row"><a href="https://appealmyban.com/match/">Match.com</a></th><td>23.0</td><td>5.0</td><td>18.0</td><td>0.0</td><td>0.0</td></tr><tr><td>18</td><th scope="row"><a href="https://appealmyban.com/elitesingles/">EliteSingles</a></th><td>18.5</td><td>0.5</td><td>18.0</td><td>0.0</td><td>0.0</td></tr><tr><td>19</td><th scope="row"><a href="https://appealmyban.com/silversingles/">SilverSingles</a></th><td>18.5</td><td>0.5</td><td>18.0</td><td>0.0</td><td>0.0</td></tr><tr><td>20</td><th scope="row"><a href="https://appealmyban.com/her/">HER</a></th><td>18.0</td><td>5.0</td><td>13.0</td><td>0.0</td><td>0.0</td></tr><tr><td>21</td><th scope="row"><a href="https://appealmyban.com/muzz/">Muzz</a></th><td>18.0</td><td>0.0</td><td>18.0</td><td>0.0</td><td>0.0</td></tr><tr><td>22</td><th scope="row"><a href="https://appealmyban.com/facebook-dating/">Facebook Dating</a></th><td>16.2</td><td>6.2</td><td>10.0</td><td>0.0</td><td>0.0</td></tr><tr><td>23</td><th scope="row"><a href="https://appealmyban.com/boo/">Boo</a></th><td>5.0</td><td>0.0</td><td>5.0</td><td>0.0</td><td>0.0</td></tr><tr><td>24</td><th scope="row"><a href="https://appealmyban.com/raya/">Raya</a></th><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr></tbody></table></div></details>
+<p class="note">Every rule, quote and source is on <a href="https://appealmyban.com/fair-ban-index/">the Fair Ban Index page</a>.</p>
+</section>
+
+<section aria-labelledby="h-qa">
+<h2 id="h-qa" style="margin-bottom:22px">Short answers</h2>
+<div class="qa">
+<div><h3>Do dating apps tell you why you were banned?</h3><p>Mostly no. Of the 1,471 reviewers who say what the app told them, 56 in 100 were given no reason, and 22 in 100 got one general line such as a mention of the community guidelines.</p></div>
+<div><h3>How many accounts do dating apps close?</h3><p>Tinder reported 2,169,598 decisions to suspend or end an account in its European Union filing for 2025. Badoo reported 1,425,720, Hinge 633,534 and Bumble 333,932.</p></div>
+<div><h3>How long does a dating app take to answer an appeal?</h3><p>The middle case took 19 hours at Hinge and Tinder, 27 hours at OkCupid, about 4 hours at Bumble and Badoo, and 11.7 days at Grindr, by the apps' own filings for 2025.</p></div>
+<div><h3>Can somebody file the appeal for me?</h3><p>Yes. AppealMyBan is a paid service that writes the case and files it in your name, under an authority you sign. It covers 24 dating apps.</p></div>
+</div>
+</section>
+
+<section aria-labelledby="h-get">
+<h2 id="h-get">Take the data</h2>
+<p style="margin-top:10px;max-width:700px">Both datasets are free to reuse, in articles, research or products, with credit and a link. No review text and no names are in them.</p>
+<div class="get">
+<a href="https://github.com/AppealMyBan/dating-app-ban-data"><b>GitHub</b>Both datasets as CSV files, with the method</a>
+<a href="https://doi.org/10.6084/m9.figshare.35524462"><b>Figshare</b>A permanent reference number for papers</a>
+<a href="https://www.kaggle.com/datasets/appealmyban/dating-app-ban-report-196018-app-reviews"><b>Kaggle</b>Open it in a notebook</a>
+<a href="https://huggingface.co/datasets/AppealMyBan/dating-app-ban-report"><b>Hugging Face</b>Load it with one line of code</a>
+</div>
+<p class="cite"><strong>Cite as:</strong> AppealMyBan, The Dating App Ban Report, <a href="https://appealmyban.com/dating-app-ban-report/">appealmyban.com/dating-app-ban-report</a>. Data licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Charts and photos for articles: <a href="https://github.com/AppealMyBan/press-kit">press kit</a>.</p>
+</section>
+
+<section class="cta" aria-labelledby="h-cta">
+<div><h2 id="h-cta">Appeal denied, or no reply?</h2><p>AppealMyBan prepares and files appeals for people banned from dating apps, including Tinder, Hinge, Bumble and Grindr. Tell us what happened and we read your case free.</p></div>
+<a class="btn lime" href="https://appealmyban.com/check/">Check your ban</a>
+</section>
+</main>
+<footer><div class="wrap">Made by <a href="https://appealmyban.com/">AppealMyBan</a>, a paid service that is independent of the dating apps named here. Questions or corrections: <a href="mailto:hello@appealmyban.com">hello@appealmyban.com</a></div></footer>
+<script>
+const D={"report":{"Hinge":{"n":21605,"y25":15.6,"y26":11.4,"both":13.5,"m":0.6,"m25":0.9,"m26":0.8,"none":69.0,"paid":17.0,"soon":7.0,"day":16.0,"no":41.0,"quiet":40.0},"Badoo":{"n":10939,"y25":6.2,"y26":6.4,"both":6.3,"m":0.6,"m25":0.8,"m26":0.9,"none":38.0,"paid":20.0,"soon":9.0,"day":13.0,"no":null,"quiet":null},"Match.com":{"n":5927,"y25":4.2,"y26":8.8,"both":6.2,"m":0.6,"m25":0.7,"m26":1.2,"none":62.0,"paid":33.0,"soon":23.0,"day":43.0,"no":36.0,"quiet":39.0},"Tinder":{"n":56941,"y25":6.6,"y26":5.5,"both":6.1,"m":0.3,"m25":0.4,"m26":0.4,"none":50.0,"paid":22.0,"soon":10.0,"day":12.0,"no":23.0,"quiet":47.0},"OkCupid":{"n":8896,"y25":5.1,"y26":6.6,"both":5.8,"m":0.6,"m25":0.9,"m26":1.0,"none":65.0,"paid":11.0,"soon":8.0,"day":24.0,"no":43.0,"quiet":30.0},"Bumble":{"n":28723,"y25":4.3,"y26":4.3,"both":4.3,"m":0.3,"m25":0.4,"m26":0.5,"none":45.0,"paid":28.0,"soon":13.0,"day":14.0,"no":34.0,"quiet":42.0},"Grindr":{"n":38749,"y25":3.6,"y26":3.6,"both":3.6,"m":0.3,"m25":0.4,"m26":0.4,"none":59.0,"paid":7.0,"soon":3.0,"day":9.0,"no":8.0,"quiet":73.0},"Plenty of Fish":{"n":11310,"y25":2.8,"y26":3.3,"both":3.0,"m":0.5,"m25":0.5,"m26":0.9,"none":47.0,"paid":20.0,"soon":11.0,"day":40.0,"no":null,"quiet":null},"Zoosk":{"n":1228,"y25":1.0,"y26":4.2,"both":1.9,"m":1.0,"m25":1.0,"m26":2.1,"none":null,"paid":null,"soon":null,"day":null,"no":null,"quiet":null},"happn":{"n":7517,"y25":1.5,"y26":1.7,"both":1.6,"m":0.4,"m25":0.5,"m26":0.6,"none":null,"paid":null,"soon":null,"day":null,"no":null,"quiet":null},"Coffee Meets Bagel":{"n":1456,"y25":1.8,"y26":1.0,"both":1.4,"m":0.9,"m25":1.4,"m26":1.2,"none":null,"paid":null,"soon":null,"day":null,"no":null,"quiet":null},"eharmony":{"n":2727,"y25":1.2,"y26":1.2,"both":1.2,"m":0.7,"m25":1.0,"m26":1.1,"none":null,"paid":null,"soon":null,"day":null,"no":null,"quiet":null},"All 12 apps":{"n":196018,"y25":5.8,"y26":5.6,"both":5.7,"m":0.1,"m25":0.2,"m26":0.2,"none":56.0,"paid":19.0,"soon":9.0,"day":16.0,"no":31.0,"quiet":46.0}},"index":[{"name":"Hinge","rank":1,"score":72.6,"why":8.6,"heard":25.0,"fixed":29.0,"money":10.0,"slug":"hinge"},{"name":"Bumble","rank":2,"score":64.4,"why":11.4,"heard":25.0,"fixed":28.0,"money":0.0,"slug":"bumble"},{"name":"Badoo","rank":3,"score":61.4,"why":12.4,"heard":25.0,"fixed":24.0,"money":0.0,"slug":"badoo"},{"name":"Tinder","rank":4,"score":54.5,"why":10.5,"heard":15.0,"fixed":29.0,"money":0.0,"slug":"tinder"},{"name":"OkCupid","rank":5,"score":53.1,"why":1.1,"heard":25.0,"fixed":27.0,"money":0.0,"slug":"okcupid"},{"name":"Plenty of Fish","rank":6,"score":50.1,"why":5.1,"heard":25.0,"fixed":20.0,"money":0.0,"slug":"pof"},{"name":"BLK","rank":7,"score":49.0,"why":5.0,"heard":25.0,"fixed":19.0,"money":0.0,"slug":"blk"},{"name":"Grindr","rank":8,"score":48.0,"why":5.0,"heard":20.0,"fixed":13.0,"money":10.0,"slug":"grindr"},{"name":"The League","rank":9,"score":45.1,"why":5.1,"heard":25.0,"fixed":15.0,"money":0.0,"slug":"the-league"},{"name":"Hily","rank":10,"score":44.0,"why":5.0,"heard":20.0,"fixed":19.0,"money":0.0,"slug":"hily"},{"name":"happn","rank":11,"score":42.0,"why":5.0,"heard":20.0,"fixed":17.0,"money":0.0,"slug":"happn"},{"name":"Feeld","rank":12,"score":40.5,"why":10.0,"heard":18.0,"fixed":2.5,"money":10.0,"slug":"feeld"},{"name":"Zoosk","rank":13,"score":28.5,"why":5.5,"heard":13.0,"fixed":0.0,"money":10.0,"slug":"zoosk"},{"name":"Coffee Meets Bagel","rank":14,"score":26.1,"why":11.4,"heard":14.8,"fixed":0.0,"money":0.0,"slug":"coffee-meets-bagel"},{"name":"Breeze","rank":15,"score":24.7,"why":10.5,"heard":13.7,"fixed":0.5,"money":0.0,"slug":"breeze"},{"name":"eharmony","rank":16,"score":23.5,"why":0.0,"heard":13.0,"fixed":0.5,"money":10.0,"slug":"eharmony"},{"name":"Match.com","rank":17,"score":23.0,"why":5.0,"heard":18.0,"fixed":0.0,"money":0.0,"slug":"match"},{"name":"EliteSingles","rank":18,"score":18.5,"why":0.5,"heard":18.0,"fixed":0.0,"money":0.0,"slug":"elitesingles"},{"name":"SilverSingles","rank":19,"score":18.5,"why":0.5,"heard":18.0,"fixed":0.0,"money":0.0,"slug":"silversingles"},{"name":"HER","rank":20,"score":18.0,"why":5.0,"heard":13.0,"fixed":0.0,"money":0.0,"slug":"her"},{"name":"Muzz","rank":21,"score":18.0,"why":0.0,"heard":18.0,"fixed":0.0,"money":0.0,"slug":"muzz"},{"name":"Facebook Dating","rank":22,"score":16.2,"why":6.2,"heard":10.0,"fixed":0.0,"money":0.0,"slug":"facebook-dating"},{"name":"Boo","rank":23,"score":5.0,"why":0.0,"heard":5.0,"fixed":0.0,"money":0.0,"slug":"boo"},{"name":"Raya","rank":24,"score":0.0,"why":0.0,"heard":0.0,"fixed":0.0,"money":0.0,"slug":"raya"}],"rev":[{"name":"Grindr","n":91795,"t":"11.7 days","p":"February to December 2025, worldwide"},{"name":"Hinge","n":31251,"t":"19 hours","p":"2025, EU filing"},{"name":"Tinder","n":12058,"t":"19 hours","p":"2025, EU filing"},{"name":"happn","n":6619,"t":"28.5 hours","p":"2025, EU filing"},{"name":"Badoo","n":5884,"t":"3.9 hours","p":"2025, EU filing"},{"name":"Bumble","n":2419,"t":"4.1 hours","p":"2025, EU filing"},{"name":"OkCupid","n":1488,"t":"27 hours","p":"2025, EU filing"},{"name":"Plenty of Fish","n":119,"t":"5 hours","p":"2025, EU filing"}]};
+const $=s=>document.querySelector(s), one=v=>v.toFixed(1), num=v=>v.toLocaleString('en-GB');
+function row(name,w,label,tip,cls){return `<li class="${cls||''}" tabindex="-1"><span class="n">${name}</span><span class="t"><span class="b" style="width:${w}%"></span><span class="v">${label}</span></span>${tip?`<span class="tip">${tip}</span>`:''}</li>`}
+function bars(y){const m={both:'m',y25:'m25',y26:'m26'}[y];const e=Object.entries(D.report).sort((a,b)=>b[1][y]-a[1][y]);const max=15.6;
+ $('#bars').innerHTML=e.map(([n,r])=>row(n,r[y]/max*84,one(r[y]),`${n}: ${one(r[y])} in every 100 reviews, give or take ${one(r[m])}. ${num(r.n)} reviews searched.`,n==='All 12 apps'?'all':'')).join('')}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));bars(b.dataset.y)});
+bars('both');
+$('#rev').innerHTML=D.rev.map(r=>row(r.name,Math.max(.4,r.n/91795*78),num(r.n),`${r.name}: ${num(r.n)} bans reversed. Typical time to decide: ${r.t}. ${r.p}.`)).join('');
+$('#idx').innerHTML=D.index.map(r=>row(r.name,r.score/100*84,one(r.score),`Told why ${one(r.why)} of 25. Heard ${one(r.heard)} of 25. Put right ${one(r.fixed)} of 30. Money ${one(r.money)} of 20.`)).join('');
+const S=$('#app');S.innerHTML=D.index.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(i=>`<option${i.name==='Tinder'?' selected':''}>${i.name}</option>`).join('');
+function show(){const n=S.value,i=D.index.find(x=>x.name===n),r=D.report[n],v=D.rev.find(x=>x.name===n),l=[];
+ if(r){const up=r.y26-r.y25;l.push(`<strong>${one(r.both)} in every 100</strong> ${n} reviews come from someone saying the app banned them. `+(Math.abs(up)<.4?`It was about the same in 2025 (${one(r.y25)}).`:`That went ${up>0?'up':'down'} from ${one(r.y25)} in 2025 to ${one(r.y26)} in 2026.`));
+  if(r.none!=null)l.push(`<strong>${r.none} in 100</strong> of those who say what ${n} told them got no reason at all.`);
+  if(r.no!=null)l.push(`<strong>${r.no} in 100</strong> who asked ${n} were turned down`+(r.quiet!=null?`, and ${r.quiet} in 100 got no real answer.`:'.'));
+  if(r.soon!=null)l.push(`<strong>${r.soon} in 100</strong> say the ban came soon after they had paid.`)}
+ if(v)l.push(`${n} says it reversed <strong>${num(v.n)} bans on appeal</strong> in 2025${n==='Grindr'?', worldwide':', in its European Union filing'}.`);
+ l.push(`It scores <strong>${one(i.score)} out of 100</strong> on the Fair Ban Index, place ${i.rank} of 24.`);
+ $('#out').innerHTML=`<h3>${n}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="https://appealmyban.com/${i.slug}/">Banned from ${n}? See what to do</a>`}
+S.onchange=show;show();
+</script>
+</body>
+</html>
